@@ -1,0 +1,142 @@
+{
+  "community": "r/nba",
+  "labels": [
+    "analysis",
+    "hot_take",
+    "reaction"
+  ],
+  "split_sizes": {
+    "train": 147,
+    "val": 31,
+    "test": 32
+  },
+  "hyperparameters": {
+    "model": "distilbert-base-uncased",
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "batch_size": 16,
+    "max_length": 256
+  },
+  "baseline": {
+    "model": "llama-3.3-70b-versatile (zero-shot Groq)",
+    "accuracy": 0.96875,
+    "per_class": {
+      "analysis": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "support": 11.0
+      },
+      "hot_take": {
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348,
+        "support": 11.0
+      },
+      "reaction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10.0
+      }
+    },
+    "unparsed_responses": 0
+  },
+  "finetuned": {
+    "model": "distilbert-base-uncased",
+    "accuracy": 0.96875,
+    "per_class": {
+      "analysis": {
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348,
+        "support": 11.0
+      },
+      "hot_take": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "support": 11.0
+      },
+      "reaction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "analysis",
+        "hot_take",
+        "reaction"
+      ],
+      "matrix": [
+        [
+          11,
+          0,
+          0
+        ],
+        [
+          1,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "sample_classifications": [
+    {
+      "text": "He's not top ten. He's not top fifteen. Stop ranking him with all-time guys.",
+      "true_label": "hot_take",
+      "predicted_label": "hot_take",
+      "confidence": 0.459,
+      "correct": true
+    },
+    {
+      "text": "Siakam's fit in Indiana works because they run more transition \u2014 his running layup frequency is up 22% from his Toronto tenure.",
+      "true_label": "analysis",
+      "predicted_label": "analysis",
+      "confidence": 0.5274,
+      "correct": true
+    },
+    {
+      "text": "Miami's zone looks gimmicky but it forces teams into 22-foot pull-ups \u2014 opponents shoot 39% against their zone looks vs 46% against man, per Cleaning the Glass.",
+      "true_label": "analysis",
+      "predicted_label": "analysis",
+      "confidence": 0.5785,
+      "correct": true
+    },
+    {
+      "text": "The MVP race is a joke every year. It's just a popularity contest for whoever has the best record on a good team.",
+      "true_label": "hot_take",
+      "predicted_label": "hot_take",
+      "confidence": 0.4278,
+      "correct": true
+    },
+    {
+      "text": "Harden is done. His stepback doesn't work anymore and he can't get to the rim. Should have retired two years ago.",
+      "true_label": "hot_take",
+      "predicted_label": "hot_take",
+      "confidence": 0.4514,
+      "correct": true
+    }
+  ],
+  "wrong_predictions": [
+    {
+      "text": "Jrue Holiday got traded because the Celtics realized he was washed. Boston won the trade and Milwaukee lost.",
+      "true_label": "hot_take",
+      "predicted_label": "analysis",
+      "confidence": 0.4387
+    }
+  ],
+  "comparison": {
+    "accuracy_delta": 0.0,
+    "finetuned_better": false
+  }
+}
